@@ -6,6 +6,7 @@ Links under extra.labs_url (mkdocs.yml) are resolved against a labs checkout:
 $LABS_DIR, else ../labs next to this repo (or next to the main checkout when
 run from a worktree). With no checkout present they are skipped with a notice.
 """
+import html
 import os
 import re
 import subprocess
@@ -38,6 +39,40 @@ def labs_dir():
     return next((c for c in cands if c.is_dir()), None)
 
 
+_ENCODED = re.compile(
+    r"(?:%[0-9a-f]{2})+|&(?:#x[0-9a-f]+|#[0-9]+|[a-z][a-z0-9]*);?", re.I)
+_INVISIBLE = "\\\u00ad\u200b\u200c\u200d\u200e\u200f\u2060\ufeff"
+
+
+def fold(text):
+    """Make `text` comparable: decode, then drop what hides an address.
+
+    Percent-encoding and HTML entities are decoded until the text stops
+    changing (at most 3 passes); backslashes, zero-width characters and soft
+    hyphens are removed. Whitespace stays, so an address still ends at a space.
+    Returns (folded, offsets): offsets[i] is the index in `text` of the source
+    of folded[i], so a match maps back to the original line.
+    """
+    chars, offs = list(text), list(range(len(text)))
+    for _ in range(3):
+        before = "".join(chars)
+        out, out_offs, i = [], [], 0
+        for m in _ENCODED.finditer(before):
+            for j in range(i, m.start()):
+                out.append(before[j]); out_offs.append(offs[j])
+            tok = m.group()
+            dec = html.unescape(tok) if tok[0] == "&" else unquote(tok)
+            out.extend(dec); out_offs.extend([offs[m.start()]] * len(dec))
+            i = m.end()
+        for j in range(i, len(before)):
+            out.append(before[j]); out_offs.append(offs[j])
+        keep = [k for k, c in enumerate(out) if c not in _INVISIBLE]
+        chars, offs = [out[k] for k in keep], [out_offs[k] for k in keep]
+        if "".join(chars) == before:
+            break
+    return "".join(chars), offs
+
+
 def source_errors(docs, base):
     """Errors for every labs address written out in a Markdown source under `docs`.
 
@@ -46,13 +81,20 @@ def source_errors(docs, base):
     """
     u = urlparse(base.rstrip("/"))
     host = re.sub(r"^www\.", "", u.netloc)
+    # Scheme, //, git@ and www. are optional; ':' or '/' joins host and path.
+    # Whitespace may fall between any two characters (an address split by a line break).
+    loose = lambda s: r"\s*".join(re.escape(c) for c in s)
+    path = u.path.strip("/")
+    sep = r"\s*[:/]\s*" if path else ""
     pat = re.compile(
-        r"https?://(?:www\.)?" + re.escape(host) + re.escape(u.path) + r"(?![\w-])", re.I)
+        r"(?<![\w.-])(?:www\.)?" + loose(host) + sep + loose(path) + r"(?![\w-])", re.I)
     errors = []
     for md in sorted(Path(docs).rglob("*.md")):
-        for n, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
-            if pat.search(line):
-                errors.append(f"{md.relative_to(docs).as_posix()}:{n}: labs address written out; use {{{{ lab(...) }}}}")
+        text = md.read_text(encoding="utf-8")
+        folded, offs = fold(text)
+        lines = sorted({text.count("\n", 0, offs[m.start()]) + 1 for m in pat.finditer(folded)})
+        for n in lines:
+            errors.append(f"{md.relative_to(docs).as_posix()}:{n}: labs address written out; use {{{{ lab(...) }}}}")
     return errors
 
 

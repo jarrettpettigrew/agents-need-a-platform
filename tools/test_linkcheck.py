@@ -202,6 +202,116 @@ class LabsAddressInSources(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("labs address written out", out)
 
+class LabsAddressSpellings(unittest.TestCase):
+    """Spellings of the labs address that must fail, and near misses that must pass."""
+
+    GH = "https://github.com/owner/repo-labs"
+
+    def errors(self, text, base=None):
+        with tempfile.TemporaryDirectory() as d:
+            docs = Path(d) / "docs"
+            docs.mkdir()
+            (docs / "a.md").write_text(text, encoding="utf-8")
+            return linkcheck.source_errors(docs, base or self.GH)
+
+    def test_spellings_fail(self):
+        zw = "\u200b"
+        shy = "\u00ad"
+        cases = {
+            "no scheme": "see github.com/owner/repo-labs/blob/main/a.md",
+            "leading //": "[l](//github.com/owner/repo-labs)",
+            "http": "[l](http://github.com/owner/repo-labs)",
+            "https": "[l](https://github.com/owner/repo-labs)",
+            "www": "www.github.com/owner/repo-labs",
+            "mixed case": "HtTpS://GitHub.com/OWNER/Repo-Labs",
+            "percent-encoded letter": "https://github.com/owner/repo-%6Cabs",
+            "percent-encoded host": "https://%67ithub.com/owner/repo-labs",
+            "percent-encoded slash": "https://github.com%2Fowner/repo-labs",
+            "double-encoded": "https://github.com/owner/repo-%256Cabs",
+            "hex entity": "https://github.com/owner/repo-&#x6c;abs",
+            "decimal entity": "https://github.com/owner/repo-&#108;abs",
+            "amp entity": "https://github.com/owner/repo-labs?a=1&amp;b=2",
+            "entity-encoded amp then letter": "https://github.com/owner/repo-&amp;#108;abs",
+            "ssh": "git clone git\x40github.com:owner/repo-labs.git",
+            "ssh url": "ssh://git\x40github.com/owner/repo-labs.git",
+            "trailing dot git": "https://github.com/owner/repo-labs.git",
+            "trailing period": "Clone https://github.com/owner/repo-labs.",
+            "line break in path": "https://github.com/owner/\nrepo-labs",
+            "line break in host": "https://github.\ncom/owner/repo-labs",
+            "line break after scheme": "https://\ngithub.com/owner/repo-labs",
+            "backslash escapes": "https://github.com/owner/repo\\-labs",
+            "backslash before dot": "https://github\\.com/owner/repo-labs",
+            "zero-width": f"https://git{zw}hub.com/owner/repo-{zw}labs",
+            "soft hyphen": f"https://github.com/owner/re{shy}po-labs",
+            "address then newline": "https://github.com/owner/repo-labs\nnext line",
+            "address then space and word": "https://github.com/owner/repo-labs and more",
+        }
+        for name, text in cases.items():
+            with self.subTest(name):
+                self.assertEqual(len(self.errors(text)), 1, text)
+
+    def test_allowed_pass(self):
+        cases = {
+            "discussions": "https://github.com/owner/repo/discussions",
+            "labs extra": "https://github.com/owner/repo-labs-extra",
+            "labs2": "https://github.com/owner/repo-labs2",
+            "labs extra no scheme": "github.com/owner/repo-labs-extra/blob/main/a.md",
+            "labs extra encoded": "https://github.com/owner/repo-labs%2Dextra",
+            "labs extra with entity": "https://github.com/owner/repo-labs&#45;extra",
+            "labs extra ssh": "git\x40github.com:owner/repo-labs-extra.git",
+            "lab macro": '[x]({{ lab("modules/01-pull/README.md#a") }})',
+            "course label": "[x][course:modules/01-pull/README.md]",
+            "other host": "https://example.com/owner/repo-labs",
+            "other owner": "https://github.com/someone/repo-labs-tools",
+            "plain prose": "Labs live in a separate repo. Percent: 100%. AT&T &amp; co.",
+        }
+        for name, text in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self.errors(text), [], text)
+
+    def test_line_is_where_the_address_starts(self):
+        cases = {
+            "split by line break": ("a\nb\nhttps://github.com/owner/\nrepo-labs\nz", 3),
+            "split inside host": ("a\n\nx https://github.\ncom/owner/repo-labs", 3),
+            "after entity and escape": ("&#x6c; \\\nline2\nline3 github.com/owner/repo-labs", 3),
+            "after zero-width": ("​\n­\ngithub.com/owner/repo-labs", 3),
+            "encoded": ("one\ntwo http://github.com/owner/repo-%6Cabs", 2),
+            "first line": ("github.com/owner/repo-labs", 1),
+        }
+        for name, (text, line) in cases.items():
+            with self.subTest(name):
+                errs = self.errors(text)
+                self.assertEqual(len(errs), 1, errs)
+                self.assertIn(f"a.md:{line}:", errs[0])
+
+    def test_two_addresses_on_two_lines(self):
+        errs = self.errors("github.com/owner/repo-labs\nok\n//github.com/owner/repo-labs")
+        self.assertEqual(len(errs), 2)
+        self.assertIn("a.md:1:", errs[0])
+        self.assertIn("a.md:3:", errs[1])
+
+    def test_fold_is_bounded(self):
+        # three layers of encoding fold; the loop stops without hanging on a long chain
+        text = "https://github.com/owner/repo-" + "%25" * 10 + "6Cabs"
+        self.errors(text)
+
+    def test_real_sources_pass(self):
+        base = linkcheck.labs_url()
+        self.assertTrue(base)
+        self.assertEqual(linkcheck.source_errors(linkcheck.ROOT / "docs", base), [])
+
+    def test_course_pages_and_discussions_pass(self):
+        base = "https://github.com/jarrettpettigrew/agents-need-a-platform-labs"
+        for name, text in {
+            "discussions": "https://github.com/jarrettpettigrew/agents-need-a-platform/discussions",
+            "discussions no scheme": "github.com/jarrettpettigrew/agents-need-a-platform/discussions",
+            "labs extra": "https://github.com/jarrettpettigrew/agents-need-a-platform-labs-extra",
+            "labs2": "https://github.com/jarrettpettigrew/agents-need-a-platform-labs2",
+        }.items():
+            with self.subTest(name):
+                self.assertEqual(self.errors(text, base), [])
+        self.assertEqual(len(self.errors("github.com/jarrettpettigrew/agents-need-a-platform-labs", base)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
