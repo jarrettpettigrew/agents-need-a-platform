@@ -1,0 +1,56 @@
+site_name: Agents Need a Platform
+site_description: A self-paced course for platform engineers moving from chatbots to CLI agents.
+docs_dir: docs
+site_dir: site
+site_url: https://jarrettpettigrew.github.io/agents-need-a-platform/
+repo_url: https://github.com/jarrettpettigrew/agents-need-a-platform
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - attr_list
+  - footnotes
+  - toc:
+      permalink: true
+nav:
+  - Home: index.md
+  - Map: map.md
+  - Insights: insights.md
+  - Modules:
+      - "0 Setup": modules/00-setup.md
+      - "1 Pull": modules/01-pull.md
+      - "2 Scope": modules/02-scope.md
+      - "3 Budget": modules/03-budget.md
+      - "4 Compress": modules/04-compress.md
+      - "5 Trigger": modules/05-trigger.md
+      - "6 Freeze": modules/06-freeze.md
+      - "7 Isolate": modules/07-isolate.md
+      - "8 Distrust": modules/08-distrust.md
+      - "9 Port": modules/09-port.md
+  - Appendix:
+      - Field notes: appendix/field-notes.md
+      - The diffs: appendix/diffs.md
+extra:
+  labs_url: https://github.com/jarrettpettigrew/agents-need-a-platform-labs

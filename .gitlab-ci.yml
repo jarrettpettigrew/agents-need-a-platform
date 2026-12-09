@@ -1,0 +1,28 @@
+# Build -> links -> scrub -> deploy, default branch only. Any failure blocks the pages job.
+image: python:3.12
+
+stages: [check, deploy]
+
+check:
+  stage: check
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - sh -c "$(curl -fsSL https://taskfile.dev/install.sh)" -- -d -b /usr/local/bin
+  script:
+    - task check
+  artifacts:
+    paths: [site]
+    expire_in: 1 day
+
+pages:
+  stage: deploy
+  needs: [check]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - echo "publishing site/"
+  pages:
+    publish: site
+  artifacts:
+    paths: [site]

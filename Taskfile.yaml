@@ -1,0 +1,81 @@
+version: "3"
+
+vars:
+  PY: '{{default "python3" .PYTHON}}'
+
+tasks:
+  docs:venv:
+    internal: true
+    sources: [requirements-docs.txt]
+    generates: [.venv/.installed]
+    cmds:
+      - "{{.PY}} -m venv .venv"
+      - .venv/bin/pip install --quiet -r requirements-docs.txt
+      - touch .venv/.installed
+
+  docs:build:
+    desc: Build the static site into site/
+    deps: [docs:venv]
+    cmds:
+      - .venv/bin/zensical build --clean
+
+  docs:serve:
+    desc: Serve the site locally with live reload
+    deps: [docs:venv]
+    cmds:
+      - .venv/bin/zensical serve
+
+  links:
+    desc: Check internal links and anchors in site/
+    cmds:
+      - python3 tools/linkcheck.py
+
+  links:test:
+    desc: Unit-test tools/linkcheck.py
+    cmds:
+      - python3 tools/test_linkcheck.py
+
+  shas:
+    desc: Fail on a backticked sha in docs/ that is not link text (diffs.md holds the shas)
+    cmds:
+      - |
+        docs='{{default "docs" .DOCS}}'
+        [ -d "$docs" ] || { echo "shas: no such docs directory: $docs" >&2; exit 1; }
+        files=$(find "$docs" -name '*.md' ! -path "$docs/appendix/diffs.md") || { echo "shas: find failed under $docs" >&2; exit 1; }
+        [ -n "$files" ] || { echo "shas: no markdown files under $docs" >&2; exit 1; }
+        bad=0
+        # Drop link text first, then flag any backticked 7-40 char hex string, with or without a trailing ^.
+        for f in $files; do
+          stripped=$(sed -E 's/\[`[0-9a-f]{7,40}\^?`\]\([^)]*\)//g' "$f") || { echo "shas: cannot read $f" >&2; exit 1; }
+          rc=0
+          hits=$(printf '%s\n' "$stripped" | grep -nE '`[0-9a-f]{7,40}\^?`') || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            printf '%s\n' "$hits" | sed "s|^|$f:|" >&2
+            bad=1
+          elif [ "$rc" -ne 1 ]; then
+            echo "shas: grep failed on $f (exit $rc)" >&2
+            exit 1
+          fi
+        done
+        [ "$bad" -eq 0 ] || { echo "shas: link each sha to its entry in diffs.md, or drop it" >&2; exit 1; }
+
+  scrub:
+    desc: Scan tracked files and site/ for identifiers that must not publish
+    cmds:
+      - python3 tools/scrub.py {{.SCRUB_ARGS}}
+
+  scrub:test:
+    desc: Unit-test tools/scrub.py
+    cmds:
+      - python3 tools/test_scrub.py
+
+  check:
+    desc: Build, check links, scrub (what CI runs on pull requests and before deploy)
+    cmds:
+      - task: docs:build
+      - task: links:test
+      - task: scrub:test
+      - task: links
+      - task: shas
+      - task: scrub
+        vars: {SCRUB_ARGS: --site}
