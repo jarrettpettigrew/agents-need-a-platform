@@ -56,7 +56,7 @@ What you'll leave with:
 ## How to use it
 
 - **Self-paced.** Each module stands alone. Come back mid-project when something breaks.
-- **Hands on.** Every module has a lab in the [labs repo](https://github.com/jarrettpettigrew/agents-need-a-platform-labs). The lab runs on a local Kubernetes cluster, so no cloud account is needed.
+- **Hands on.** Every module has a lab in the [labs repo]({{ lab() }}). The lab runs on a local Kubernetes cluster, so no cloud account is needed.
 - **Share.** Stuck? Share the command and its output. Finished a module? Share a field note: Belief, Failure, Rule, Guard (template in the [appendix](appendix/field-notes.md)). Use your team's chat or the course's [Discussions](https://github.com/jarrettpettigrew/agents-need-a-platform/discussions).
 - **Feedback, not grades.** `task lab:verify` prints a receipt of what passed. It is there to help you, not to score you.
 

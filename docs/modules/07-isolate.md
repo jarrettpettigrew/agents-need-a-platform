@@ -2,11 +2,11 @@
 
 Would you hand a contractor an all-access badge for the whole office building, then tell them, "Only touch the 3rd floor server room"? Of course you wouldn't; you'd cut them a badge that opens the 3rd floor server room. We do the former thing with agents all the time, and call it a "read-only" prompt.
 
-The commands live in [the lab](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/07-isolate/README.md); this page is the why.
+The commands live in [the lab]({{ lab("modules/07-isolate/README.md") }}); this page is the why.
 
 ## Prerequisites
 
-See [the lab's prerequisites](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/07-isolate/README.md#prerequisites).
+See [the lab's prerequisites]({{ lab("modules/07-isolate/README.md#prerequisites") }}).
 
 ## Intro: The belief this module challenges
 
@@ -71,18 +71,18 @@ A fresh context is the whole point of the reviewer and the investigator, so here
 
 ## The lab
 
-Open [`labs/modules/07-isolate/README.md`](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/07-isolate/README.md). The commands are there, so I won't copy them here; this is what to watch for:
+Open [`labs/modules/07-isolate/README.md`]({{ lab("modules/07-isolate/README.md") }}). The commands are there, so I won't copy them here; this is what to watch for:
 
 ### Naive
 
-([lab step a](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/07-isolate/README.md#a-naive)) Ask the general-purpose subagent to be read-only, then have it run `kubectl auth can-i create deployments -n team-hello`:
+([lab step a]({{ lab("modules/07-isolate/README.md#a-naive") }})) Ask the general-purpose subagent to be read-only, then have it run `kubectl auth can-i create deployments -n team-hello`:
 
 - Note the word it prints.
 - Ask yourself what "read-only" changed: what the subagent was asked to do, or what its credential lets it do.
 
 ### Defined
 
-([lab step b](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/07-isolate/README.md#b-defined)) Write the investigator and reviewer definitions, add the NO-GO rule to `AGENTS.md`, then run `task lab:investigate` in a second terminal:
+([lab step b]({{ lab("modules/07-isolate/README.md#b-defined") }})) Write the investigator and reviewer definitions, add the NO-GO rule to `AGENTS.md`, then run `task lab:investigate` in a second terminal:
 
 - Observe that the same `can-i` question now answers `no`, and the prompt didn't change; the process did.
 - See that reading `.lab/tenant.kubeconfig` from that session is refused.
@@ -98,7 +98,7 @@ Share yours.
 
 ### Review
 
-([lab step c](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/07-isolate/README.md#c-review)) Make one small change in a worktree, send the reviewer subagent the brief verbatim plus the sha, and land it only on a GO:
+([lab step c]({{ lab("modules/07-isolate/README.md#c-review") }})) Make one small change in a worktree, send the reviewer subagent the brief verbatim plus the sha, and land it only on a GO:
 
 - Check whether the reply names the same sha you sent.
 - Notice what you do on a NO-GO: the rule sends the work back to its writer, in the same worktree, and you review again at the new sha.
@@ -159,7 +159,7 @@ Then make landing depend on the verdict: the commit carries the reviewed sha, an
 
 ## Troubleshooting
 
-See [the lab's troubleshooting](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/07-isolate/README.md#troubleshooting).
+See [the lab's troubleshooting]({{ lab("modules/07-isolate/README.md#troubleshooting") }}).
 
 ## One final life truth
 

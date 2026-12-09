@@ -6,11 +6,11 @@ Of course you can. It would be absurd to limit your options only to people who'd
 
 This module builds the house, then proves your agent can walk into it.
 
-The commands live in [the lab](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/00-setup/README.md); this page digs into why.
+The commands live in [the lab]({{ lab("modules/00-setup/README.md") }}); this page digs into why.
 
 ## Prerequisites
 
-See [the lab's prerequisites](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/00-setup/README.md#prerequisites).
+See [the lab's prerequisites]({{ lab("modules/00-setup/README.md#prerequisites") }}).
 
 ## How this helps you
 
@@ -62,29 +62,29 @@ The human (that's you) runs `task lab:up`, as the platform team, and also runs `
 
 ## The lab
 
-Open [`labs/modules/00-setup/README.md`](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/00-setup/README.md). Three steps; the commands are there, so this is what to watch for:
+Open [`labs/modules/00-setup/README.md`]({{ lab("modules/00-setup/README.md") }}). Three steps; the commands are there, so this is what to watch for:
 
 ### Build the cluster
 
-([lab step a](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/00-setup/README.md#a-build-the-cluster)) You run this one, once, as the platform team:
+([lab step a]({{ lab("modules/00-setup/README.md#a-build-the-cluster") }})) You run this one, once, as the platform team:
 
 - Note the last line it prints: your team's cost-center, for you only.
 
 ### Hand the agent its login
 
-([lab step b](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/00-setup/README.md#b-hand-the-agent-its-login)) You start the agent from the same shell, with a tenant kubeconfig and nothing else:
+([lab step b]({{ lab("modules/00-setup/README.md#b-hand-the-agent-its-login") }})) You start the agent from the same shell, with a tenant kubeconfig and nothing else:
 
 - Notice that the agent holds a kubeconfig and no cluster-admin rights.
 
 ### Prove it can reach the cluster
 
-([lab step c](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/00-setup/README.md#c-prove-it-can-reach-the-cluster)) The agent runs the doctor from inside its sandbox:
+([lab step c]({{ lab("modules/00-setup/README.md#c-prove-it-can-reach-the-cluster") }})) The agent runs the doctor from inside its sandbox:
 
 - Notice that the doctor check runs inside the agent, and a green one from your own shell proves nothing about it.
 
 ## Troubleshooting
 
-See [the lab's troubleshooting](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/00-setup/README.md#troubleshooting).
+See [the lab's troubleshooting]({{ lab("modules/00-setup/README.md#troubleshooting") }}).
 
 ## One final life truth
 

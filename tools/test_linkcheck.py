@@ -139,5 +139,69 @@ class LabsAnchors(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
 
+class LabsAddressInSources(unittest.TestCase):
+    BASE = "https://labs.test"
+
+    def errors(self, files, base=None):
+        with tempfile.TemporaryDirectory() as d:
+            docs = Path(d) / "docs"
+            for name, text in files.items():
+                f = docs / name
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(text)
+            return linkcheck.source_errors(docs, base or self.BASE)
+
+    def test_written_out_address_fails(self):
+        errs = self.errors({"m/a.md": "ok\nSee [lab](https://labs.test/blob/main/x.md#y).\n"})
+        self.assertEqual(len(errs), 1)
+        self.assertIn("m/a.md:2", errs[0])
+        self.assertIn("labs address written out", errs[0])
+
+    def test_bare_and_trailing_slash_address_fails(self):
+        self.assertEqual(len(self.errors({"a.md": "the [labs repo](https://labs.test)."})), 1)
+        self.assertEqual(len(self.errors({"a.md": "<https://labs.test/>"})), 1)
+
+    GH = "https://github.com/owner/repo-labs"
+
+    def test_variants_of_the_address_fail(self):
+        cases = {
+            "sentence period": "See https://github.com/owner/repo-labs.",
+            "dot git": "git clone https://github.com/owner/repo-labs.git",
+            "http": "[l](http://github.com/owner/repo-labs/blob/main/a.md)",
+            "www": "[l](https://www.github.com/owner/repo-labs)",
+            "case": "[l](https://github.com/Owner/Repo-Labs/blob/main/a.md)",
+        }
+        for name, text in cases.items():
+            with self.subTest(name):
+                self.assertEqual(len(self.errors({"a.md": text}, self.GH)), 1)
+
+    def test_longer_repo_name_passes(self):
+        self.assertEqual(self.errors({"a.md": "https://github.com/owner/repo-labs-extra"}, self.GH), [])
+
+    def test_macro_call_passes(self):
+        self.assertEqual(self.errors({"a.md": '[lab]({{ lab("modules/01-pull/README.md#a") }})'}), [])
+
+    def test_other_hosts_pass(self):
+        self.assertEqual(self.errors({"a.md": "[x](https://labs.testing/y) [z](https://example.com)"}), [])
+
+    def test_every_file_is_scanned(self):
+        errs = self.errors({"a.md": "https://labs.test/x", "b/c.md": "https://labs.test/y"})
+        self.assertEqual(len(errs), 2)
+
+    def test_main_reports_source_errors(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "docs").mkdir()
+            (root / "docs" / "a.md").write_text("[lab](https://labs.test/blob/main/x.md)")
+            old = linkcheck.ROOT
+            linkcheck.ROOT = root
+            try:
+                code, out = run_site(page("x"), labs={})
+            finally:
+                linkcheck.ROOT = old
+        self.assertEqual(code, 1)
+        self.assertIn("labs address written out", out)
+
+
 if __name__ == "__main__":
     unittest.main()

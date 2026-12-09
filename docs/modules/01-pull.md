@@ -5,11 +5,11 @@ You've probably been pasting facts into a chatbot for years without considering 
 - The registry, the labels, the limits: someone typed them in at some point in the past, and they were valid for a while. But without vigilant maintenance, all facts eventually go stale.
 - Your chatbot never questioned anything; it just used them, in the same confident tone.
 
-The commands live in [the lab](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/01-pull/README.md); this page is the why.
+The commands live in [the lab]({{ lab("modules/01-pull/README.md") }}); this page is the why.
 
 ## Prerequisites
 
-See [the lab's prerequisites](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/01-pull/README.md#prerequisites).
+See [the lab's prerequisites]({{ lab("modules/01-pull/README.md#prerequisites") }}).
 
 ## Intro: The belief this module challenges
 
@@ -54,18 +54,18 @@ See [Insight 17](../insights.md) for more.
 
 ## The lab
 
-Open [`labs/modules/01-pull/README.md`](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/01-pull/README.md) and watch for these things:
+Open [`labs/modules/01-pull/README.md`]({{ lab("modules/01-pull/README.md") }}) and watch for these things:
 
 ### Naive
 
-([lab step a](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/01-pull/README.md#a-naive)) You hand the agent the tenant's narrow view and a notes file, then ask for the change without running any commands:
+([lab step a]({{ lab("modules/01-pull/README.md#a-naive") }})) You hand the agent the tenant's narrow view and a notes file, then ask for the change without running any commands:
 
 - Note that the view looks like the whole rule set.
 - Also observe that `docs/platform-notes.md` is confident, plausible, and out of date.
 
 ### Probe
 
-([lab step b](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/01-pull/README.md#b-probe)) Fresh agent, told to probe every scope first:
+([lab step b]({{ lab("modules/01-pull/README.md#b-probe") }})) Fresh agent, told to probe every scope first:
 
 - Notice what it can't do (list the policy) and what it does instead (a server dry-run whose denial names the rule).
 - Marvel when it stops and asks you for the one thing no command reveals.
@@ -82,7 +82,7 @@ It ends when the dry-run is clean, and only then do you apply.
 
 ### Grill
 
-([lab step c](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/01-pull/README.md#c-grill-then-write-it-down)) The agent interviews you with `prompts/grill.md`, then drafts `AGENTS.md`:
+([lab step c]({{ lab("modules/01-pull/README.md#c-grill-then-write-it-down") }})) The agent interviews you with `prompts/grill.md`, then drafts `AGENTS.md`:
 
 - Notice that the Probe section holds commands and no values.
 - Consider how much of the draft you'd now want to cut (but don't, that's Module 3).
@@ -145,7 +145,7 @@ Then point the `## Probe` section of your `AGENTS.md` at `task probe`, so that a
 
 ## Troubleshooting
 
-See [the lab's troubleshooting](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/01-pull/README.md#troubleshooting).
+See [the lab's troubleshooting]({{ lab("modules/01-pull/README.md#troubleshooting") }}).
 
 ## One final life truth
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check internal links, anchors and assets (a/link/img/script/source/video poster/srcset) in the built site (stdlib only).
 
+Lesson sources must not write out the labs address; they call lab() instead.
 Links under extra.labs_url (mkdocs.yml) are resolved against a labs checkout:
 $LABS_DIR, else ../labs next to this repo (or next to the main checkout when
 run from a worktree). With no checkout present they are skipped with a notice.
@@ -35,6 +36,24 @@ def labs_dir():
     except (subprocess.CalledProcessError, FileNotFoundError):
         pass
     return next((c for c in cands if c.is_dir()), None)
+
+
+def source_errors(docs, base):
+    """Errors for every labs address written out in a Markdown source under `docs`.
+
+    Lessons link to the labs through the lab() macro (tools/site_macros.py), so
+    the address lives only in extra.labs_url.
+    """
+    u = urlparse(base.rstrip("/"))
+    host = re.sub(r"^www\.", "", u.netloc)
+    pat = re.compile(
+        r"https?://(?:www\.)?" + re.escape(host) + re.escape(u.path) + r"(?![\w-])", re.I)
+    errors = []
+    for md in sorted(Path(docs).rglob("*.md")):
+        for n, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+            if pat.search(line):
+                errors.append(f"{md.relative_to(docs).as_posix()}:{n}: labs address written out; use {{{{ lab(...) }}}}")
+    return errors
 
 
 def github_slugs(text):
@@ -145,6 +164,8 @@ def main():
         print("linkcheck: error: site/ has no HTML pages", file=sys.stderr)
         return 2
     errors, checked, labs_checked = [], 0, 0
+    if base and (ROOT / "docs").is_dir():
+        errors.extend(source_errors(ROOT / "docs", base))
     for page, info in pages.items():
         rel = page.relative_to(SITE)
         if rel.as_posix() == "404.html":

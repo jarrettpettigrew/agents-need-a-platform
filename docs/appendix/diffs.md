@@ -1,3 +1,7 @@
+---
+render_macros: false
+---
+
 # The diffs
 
 The course cites commits from my homelab repo, which is both sprawling and private. So here are the relevant parts: a few lines that show the thing the course says. Excerpts are trimmed ("[...]" marks a cut), and host names are replaced ("router", "server"). Every sha in the course links to its entry here; entries are grouped by the first module that cites them.

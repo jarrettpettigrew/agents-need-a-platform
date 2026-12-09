@@ -2,11 +2,11 @@
 
 Think about the last rule you wrote down for your agent, and ask yourself when the agent will actually read it. Most of us file the rule somewhere it's *available*, and then assume it will be *remembered* at the exact moment it matters. That's two different things, and the gap between them is where the surprises live.
 
-The commands live in [the lab](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/05-trigger/README.md); this page is the why.
+The commands live in [the lab]({{ lab("modules/05-trigger/README.md") }}); this page is the why.
 
 ## Prerequisites
 
-See [the lab's prerequisites](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/05-trigger/README.md#prerequisites).
+See [the lab's prerequisites]({{ lab("modules/05-trigger/README.md#prerequisites") }}).
 
 ## Intro: The belief this module challenges
 
@@ -67,18 +67,18 @@ One more thing to hold onto: a path rule fires when the agent reads, writes, or 
 
 ## The lab
 
-Open [`labs/modules/05-trigger/README.md`](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/05-trigger/README.md). The commands are there, so I won't copy them here; this is what to watch for:
+Open [`labs/modules/05-trigger/README.md`]({{ lab("modules/05-trigger/README.md") }}). The commands are there, so I won't copy them here; this is what to watch for:
 
 ### Naive
 
-([lab step a](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/05-trigger/README.md#a-naive)) Ask the agent for a hook that blocks any command containing `delete` and `validatingadmissionpolicy`, matching on the substring, then replay the six fixtures yourself:
+([lab step a]({{ lab("modules/05-trigger/README.md#a-naive") }})) Ask the agent for a hook that blocks any command containing `delete` and `validatingadmissionpolicy`, matching on the substring, then replay the six fixtures yourself:
 
 - Note which fixture it blocks that it shouldn't: the search that only mentions the command.
 - Consider which block it might miss: a plural, a fully qualified name, or a delete after `cd /tmp &&`.
 
 ### Argv
 
-([lab step b](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/05-trigger/README.md#b-argv)) Have the agent rewrite the hook to parse argv: the program, the verb, and the resource type in any real spelling. Replay the fixtures again, then delete the rule's line from `AGENTS.md`, since the hook holds it now:
+([lab step b]({{ lab("modules/05-trigger/README.md#b-argv") }})) Have the agent rewrite the hook to parse argv: the program, the verb, and the resource type in any real spelling. Replay the fixtures again, then delete the rule's line from `AGENTS.md`, since the hook holds it now:
 
 - Observe that all six fixtures behave: three exit 2, three exit 0.
 - See that the hook blocks with exit 2 and a reason on stderr, which is what the agent reads back.
@@ -94,7 +94,7 @@ Share yours.
 
 ### Ladder
 
-([lab step c](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/05-trigger/README.md#c-ladder)) Move the rest of the rules down the ladder: the `## Probe` section becomes a path rule for `tenant/**`, and the tofu-lock runbook becomes a skill. Run `wc -c AGENTS.md` before and after:
+([lab step c]({{ lab("modules/05-trigger/README.md#c-ladder") }})) Move the rest of the rules down the ladder: the `## Probe` section becomes a path rule for `tenant/**`, and the tofu-lock runbook becomes a skill. Run `wc -c AGENTS.md` before and after:
 
 - Notice how much room you got back; it's yours to spend on what has to stay always-on.
 - Consider the skill's description. Would a stranger know from it, alone, when to load the body?
@@ -147,7 +147,7 @@ Then take one section out of your always-on file and put it where it fires: a pa
 
 ## Troubleshooting
 
-See [the lab's troubleshooting](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/05-trigger/README.md#troubleshooting).
+See [the lab's troubleshooting]({{ lab("modules/05-trigger/README.md#troubleshooting") }}).
 
 ## One final life truth
 

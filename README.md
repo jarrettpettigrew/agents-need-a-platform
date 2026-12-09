@@ -1,6 +1,6 @@
 # Agents Need a Platform: curriculum
 
-A self-paced course for platform engineers moving from chatbots to CLI agents (Claude Code, Codex, Antigravity CLI). The text lives in `docs/` and builds to a static site with [Zensical](https://zensical.org/). Labs are in a separate repo, referenced through `extra.labs_url` in `mkdocs.yml`.
+A self-paced course for platform engineers moving from chatbots to CLI agents (Claude Code, Codex, Antigravity CLI). The text lives in `docs/` and builds to a static site with [Zensical](https://zensical.org/). Labs are in a separate repo. Its address is `extra.labs_url` in `mkdocs.yml`, and lessons link to it with the `lab()` macro (`tools/site_macros.py`): `{{ lab("modules/03-budget/README.md#a-naive") }}`, or `{{ lab() }}` for the repo root. Never write the address out; `task links` fails on it. A page whose text contains `{{` that is not a macro (as in `appendix/diffs.md`) needs `render_macros: false` in its front matter.
 
 Claude helped me build this course, but these are hard lessons I (Jarrett) learned while building with tools such as Claude Code, Codex, Gemini CLI (now Antigravity CLI), and others.
 
@@ -17,7 +17,7 @@ task check        # build + link check + scrub; CI runs the same
 
 ## Checks
 
-- `task links`: internal links and anchors in `site/`. Links under `extra.labs_url` are resolved against a `../labs` checkout (or `$LABS_DIR`) and skipped with a notice when absent.
+- `task links`: lesson sources that write out the labs address, then internal links and anchors in `site/`. Links under `extra.labs_url` are resolved against a `../labs` checkout (or `$LABS_DIR`) and skipped with a notice when absent.
 - `task scrub`: generic patterns (GUIDs, Azure resource paths, non-`example.com` emails, Atlassian and SharePoint links) over tracked files. `task check` also scans the built `site/`.
 
 ## Enable Pages

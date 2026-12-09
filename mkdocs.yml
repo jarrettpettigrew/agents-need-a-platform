@@ -24,6 +24,10 @@ theme:
         name: Switch to light mode
 plugins:
   - search
+  - macros:
+      module_name: tools/site_macros
+      on_undefined: strict
+      on_error_fail: true
 markdown_extensions:
   - admonition
   - pymdownx.details

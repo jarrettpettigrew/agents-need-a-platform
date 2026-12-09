@@ -2,11 +2,11 @@
 
 When writing notes for human readers, "just one more line" is an annoyance at worst. We learn to make a mental map of the file and jump to the section that has the info we need. If the file is unfamiliar, we [rip]grep our way to enlightenment. Unfortunately, our agents don't have that luxury; the agent reads every word of every always-on file on every turn. Let that sit with you for a moment - every frivolous line that doesn't matter ends up with equal footing to the mission-critical ones.
 
-The commands live in [the lab](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/03-budget/README.md); this page is the why.
+The commands live in [the lab]({{ lab("modules/03-budget/README.md") }}); this page is the why.
 
 ## Prerequisites
 
-See [the lab's prerequisites](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/03-budget/README.md#prerequisites).
+See [the lab's prerequisites]({{ lab("modules/03-budget/README.md#prerequisites") }}).
 
 ## Intro: The belief this module challenges
 
@@ -52,18 +52,18 @@ Researchers are finding that LLM performance drops as the context grows, well be
 
 ## The lab
 
-Open [`labs/modules/03-budget/README.md`](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/03-budget/README.md). The commands are there, so I won't copy them here; this is what to watch for:
+Open [`labs/modules/03-budget/README.md`]({{ lab("modules/03-budget/README.md") }}). The commands are there, so I won't copy them here; this is what to watch for:
 
 ### Naive
 
-([lab step a](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/03-budget/README.md#a-naive)) Ask the agent to make a swollen `AGENTS.md` shorter, with no budget and no list of what must survive:
+([lab step a]({{ lab("modules/03-budget/README.md#a-naive") }})) Ask the agent to make a swollen `AGENTS.md` shorter, with no budget and no list of what must survive:
 
 - Notice what it cut, what it paraphrased, and what it kept.
 - Consider the apply rule, the one that starts "Apply only from main." Agents love to tidy a long sentence into a short one.
 
 ### Measure
 
-([lab step b](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/03-budget/README.md#b-measure)) Give the trim a number and a sort, then keep, move, or delete every line:
+([lab step b]({{ lab("modules/03-budget/README.md#b-measure") }})) Give the trim a number and a sort, then keep, move, or delete every line:
 
 - Note that the budget is a byte count, so "short enough" stops being an opinion.
 - See which lines are no-ops, which are a pinned value a command could print, and which are the same rule said twice.
@@ -79,7 +79,7 @@ Share yours.
 
 ### Redirect
 
-([lab step c](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/03-budget/README.md#c-redirect)) Move the long runbook behind a pointer so the agent reads it when it needs it:
+([lab step c]({{ lab("modules/03-budget/README.md#c-redirect") }})) Move the long runbook behind a pointer so the agent reads it when it needs it:
 
 - Marvel at how much of the file the runbook was, and how little the pointer costs.
 - Notice that the pointer names the path and says when to read it, and holds none of the commands.
@@ -130,7 +130,7 @@ This lesson chose 2KB as an arbitrary limit. This shouldn't be taken as an ideal
 
 ## Troubleshooting
 
-See [the lab's troubleshooting](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/03-budget/README.md#troubleshooting).
+See [the lab's troubleshooting]({{ lab("modules/03-budget/README.md#troubleshooting") }}).
 
 ## One final life truth
 

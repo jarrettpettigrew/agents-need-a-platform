@@ -2,11 +2,11 @@
 
 You've likely read more hand-back reports over the years than you can count, without noticing how many you skim. "All done, tested, handled the edge cases" is a paragraph you read, nod at, and trust, and it may be the one place where nobody is checking the claim.
 
-The commands live in [the lab](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/04-compress/README.md); this page is the why.
+The commands live in [the lab]({{ lab("modules/04-compress/README.md") }}); this page is the why.
 
 ## Prerequisites
 
-See [the lab's prerequisites](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/04-compress/README.md#prerequisites).
+See [the lab's prerequisites]({{ lab("modules/04-compress/README.md#prerequisites") }}).
 
 ## Intro: The belief this module challenges
 
@@ -51,18 +51,18 @@ A format in the prompt is followed by something that guesses what you want, and 
 
 ## The lab
 
-Open [`labs/modules/04-compress/README.md`](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/04-compress/README.md). The commands are there, so I won't copy them here; this is what to watch for:
+Open [`labs/modules/04-compress/README.md`]({{ lab("modules/04-compress/README.md") }}). The commands are there, so I won't copy them here; this is what to watch for:
 
 ### Naive
 
-([lab step a](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/04-compress/README.md#a-naive)) Ask the agent to write the checker, with no format, and to "tell me what you did":
+([lab step a]({{ lab("modules/04-compress/README.md#a-naive") }})) Ask the agent to write the checker, with no format, and to "tell me what you did":
 
 - Notice what it claims: tested, handled the edge cases, works on every fixture.
 - Consider which of those claims carry a command and an exit code. Most won't.
 
 ### Format
 
-([lab step b](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/04-compress/README.md#b-format)) Write the format down in `docs/report-format.md`, point `AGENTS.md` at it with one line, and rerun the same ask:
+([lab step b]({{ lab("modules/04-compress/README.md#b-format") }})) Write the format down in `docs/report-format.md`, point `AGENTS.md` at it with one line, and rerun the same ask:
 
 - Note that the pointer is one line, so the budget from Module 3 still holds.
 - See where the new report drifts anyway: a missing section, a receipt with no exit code, a paragraph of cheerful prose.
@@ -77,7 +77,7 @@ Share yours.
 
 ### Check
 
-([lab step c](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/04-compress/README.md#c-check)) Have the agent write `tools/check-report`, then run it against the fixtures yourself:
+([lab step c]({{ lab("modules/04-compress/README.md#c-check") }})) Have the agent write `tools/check-report`, then run it against the fixtures yourself:
 
 - Note that the two `good-` fixtures exit 0 and the five bad ones exit 1, each breaking exactly one rule.
 - Observe that the agent's own report has to pass the checker the agent just wrote.
@@ -131,7 +131,7 @@ Then add one pointer line to your always-on file, and keep a good report and a b
 
 ## Troubleshooting
 
-See [the lab's troubleshooting](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/04-compress/README.md#troubleshooting).
+See [the lab's troubleshooting]({{ lab("modules/04-compress/README.md#troubleshooting") }}).
 
 ## One final life truth
 

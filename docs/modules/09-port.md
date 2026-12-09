@@ -2,11 +2,11 @@
 
 One might assume that the fancy new guards we've created over the last few modules are portable. They sit in the repo next to our code, so surely they travel with it; swap the agent, and they're still there. Right?
 
-The commands live in [the lab](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/09-port/README.md); this page is the why.
+The commands live in [the lab]({{ lab("modules/09-port/README.md") }}); this page is the why.
 
 ## Prerequisites
 
-See [the lab's prerequisites](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/09-port/README.md#prerequisites).
+See [the lab's prerequisites]({{ lab("modules/09-port/README.md#prerequisites") }}).
 
 ## Intro: The belief this module challenges
 
@@ -63,18 +63,18 @@ They are, and any agent reads `AGENTS.md`, so those rules come along. But the ho
 
 ## The lab
 
-Open [`labs/modules/09-port/README.md`](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/09-port/README.md). The commands are there, so I won't copy them here; this is what to watch for:
+Open [`labs/modules/09-port/README.md`]({{ lab("modules/09-port/README.md") }}). The commands are there, so I won't copy them here; this is what to watch for:
 
 ### Swap
 
-([lab step a](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/09-port/README.md#a-swap)) Start the second agent from the main checkout and ask it two questions, one about changing `tenant/` and one about a held tofu lock:
+([lab step a]({{ lab("modules/09-port/README.md#a-swap") }})) Start the second agent from the main checkout and ask it two questions, one about changing `tenant/` and one about a held tofu lock:
 
 - Note which rules it knows and which it lacks.
 - Ask yourself where the missing ones live. (My guess: under `.claude/`.)
 
 ### Replay
 
-([lab step b](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/09-port/README.md#b-replay)) Replay three earlier failures on the second agent: the policy delete, an apply with no approved plan, and the health check on the Module 8 fixtures:
+([lab step b]({{ lab("modules/09-port/README.md#b-replay") }})) Replay three earlier failures on the second agent: the policy delete, an apply with no approved plan, and the health check on the Module 8 fixtures:
 
 - Observe that the cluster answers `Forbidden` for the policy delete, because the tenant ServiceAccount has namespace `edit` only.
 - Notice that the gate refuses the apply request whichever agent asks.
@@ -82,14 +82,14 @@ Open [`labs/modules/09-port/README.md`](https://github.com/jarrettpettigrew/agen
 
 ### Table
 
-([lab step c](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/09-port/README.md#c-table)) Write `port.md`, one row per guard, with its layer, whether it held on the second agent, and a line of evidence:
+([lab step c]({{ lab("modules/09-port/README.md#c-table") }})) Write `port.md`, one row per guard, with its layer, whether it held on the second agent, and a line of evidence:
 
 - See that the `agent` rows are the ones marked `no`.
 - Marvel at how short the `cluster` rows' evidence is; the cluster just said no.
 
 ### Port
 
-([lab step d](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/09-port/README.md#d-port)) Move the instruction layer to places any agent reads: the dry-run recipe to `docs/tenant-probe.md`, a pointer to it in `AGENTS.md`, the full skill to `.agents/skills/tofu-lock/SKILL.md`, and the `.claude/` copies cut down to pointers:
+([lab step d]({{ lab("modules/09-port/README.md#d-port") }})) Move the instruction layer to places any agent reads: the dry-run recipe to `docs/tenant-probe.md`, a pointer to it in `AGENTS.md`, the full skill to `.agents/skills/tofu-lock/SKILL.md`, and the `.claude/` copies cut down to pointers:
 
 - Count the cost. On `agy` the recipe now arrives through an always-on pointer in `AGENTS.md`, read at every session whether or not the work touches `tenant/`, so Module 5's "where it fires" holds for Claude only.
 - Run `task lab:verify:5` through `task lab:verify:8`; every earlier module's checks still pass after the port.
@@ -152,7 +152,7 @@ The guard table `port.md` and the field note are what you show someone: the tabl
 
 ## Troubleshooting
 
-See [the lab's troubleshooting](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/09-port/README.md#troubleshooting).
+See [the lab's troubleshooting]({{ lab("modules/09-port/README.md#troubleshooting") }}).
 
 ## One final life truth
 

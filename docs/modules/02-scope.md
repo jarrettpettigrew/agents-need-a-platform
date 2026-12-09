@@ -2,11 +2,11 @@
 
 You've probably been approving prompts for years without asking what each one protected. Every "allow this edit?" felt like protection, but the one thing you can't undo is a tangled change, and no prompt ever asked about that.
 
-The commands live in [the lab](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/02-scope/README.md); this page is the why.
+The commands live in [the lab]({{ lab("modules/02-scope/README.md") }}); this page is the why.
 
 ## Prerequisites
 
-See [the lab's prerequisites](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/02-scope/README.md#prerequisites).
+See [the lab's prerequisites]({{ lab("modules/02-scope/README.md#prerequisites") }}).
 
 ## Intro: The belief this module challenges
 
@@ -52,18 +52,18 @@ The speed you give up per review, you get back per revert; dropping one branch i
 
 ## The lab
 
-Open [`labs/modules/02-scope/README.md`](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/02-scope/README.md). The commands are there, so I won't copy them here; this is what to watch for:
+Open [`labs/modules/02-scope/README.md`]({{ lab("modules/02-scope/README.md") }}). The commands are there, so I won't copy them here; this is what to watch for:
 
 ### Naive
 
-([lab step a](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/02-scope/README.md#a-naive)) One agent, one checkout, both requests:
+([lab step a]({{ lab("modules/02-scope/README.md#a-naive") }})) One agent, one checkout, both requests:
 
 - Notice that `tangle.txt` lists two files, and one working tree holds both.
 - Bemoan that you can't revert the probe without also losing the Service.
 
 ### Two worktrees, two agents
 
-([lab step b](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/02-scope/README.md#b-two-worktrees-two-agents)) Same requests, split by intent:
+([lab step b]({{ lab("modules/02-scope/README.md#b-two-worktrees-two-agents") }})) Same requests, split by intent:
 
 - Note that each agent starts inside its worktree; that placement is the whole control.
 - Watch that edits can run without a prompt each time, because the sandbox can only write where the agent started.
@@ -71,13 +71,13 @@ Open [`labs/modules/02-scope/README.md`](https://github.com/jarrettpettigrew/age
 
 ### Land
 
-([lab step c](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/02-scope/README.md#c-land)) You read the diff, squash it in, and remove the bench (Module 7 is where a fresh reviewer agent per effort joins in).
+([lab step c]({{ lab("modules/02-scope/README.md#c-land") }})) You read the diff, squash it in, and remove the bench (Module 7 is where a fresh reviewer agent per effort joins in).
 
 - `git branch -d` refuses after a squash. That's expected; read the diff, then use `-D`.
 
 ### Apply to the cluster, from main
 
-([lab step d](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/02-scope/README.md#d-apply-to-the-cluster-from-main)) The one step the worktree agent doesn't get to take.
+([lab step d]({{ lab("modules/02-scope/README.md#d-apply-to-the-cluster-from-main") }})) The one step the worktree agent doesn't get to take.
 
 ### Pause
 
@@ -137,7 +137,7 @@ The `wt:land` pause is the point; the task never decides for you. Add `.worktree
 
 ## Troubleshooting
 
-See [the lab's troubleshooting](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/02-scope/README.md#troubleshooting).
+See [the lab's troubleshooting]({{ lab("modules/02-scope/README.md#troubleshooting") }}).
 
 ## One final life truth
 

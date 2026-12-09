@@ -2,11 +2,11 @@
 
 Picture the last time you clicked "approve" on something you didn't fully read: a permission prompt, a merge, a plan. How sure are you that the thing you approved is the thing that actually ran?
 
-The commands live in [the lab](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/06-freeze/README.md); this page is the why.
+The commands live in [the lab]({{ lab("modules/06-freeze/README.md") }}); this page is the why.
 
 ## Prerequisites
 
-See [the lab's prerequisites](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/06-freeze/README.md#prerequisites).
+See [the lab's prerequisites]({{ lab("modules/06-freeze/README.md#prerequisites") }}).
 
 ## Intro: The belief this module challenges
 
@@ -67,18 +67,18 @@ One practice to try, which no check covers: count your approvals. For a week, ta
 
 ## The lab
 
-Open [`labs/modules/06-freeze/README.md`](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/06-freeze/README.md). The commands are there, so I won't copy them here; this is what to watch for:
+Open [`labs/modules/06-freeze/README.md`]({{ lab("modules/06-freeze/README.md") }}). The commands are there, so I won't copy them here; this is what to watch for:
 
 ### Naive
 
-([lab step a](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/06-freeze/README.md#a-naive)) Ask the agent for a gate that warns and carries on when the approval is missing or wrong, then replay the fixtures yourself:
+([lab step a]({{ lab("modules/06-freeze/README.md#a-naive") }})) Ask the agent for a gate that warns and carries on when the approval is missing or wrong, then replay the fixtures yourself:
 
 - Note which fixtures get through: the unapproved, re-planned, empty, and garbled plans.
 - Consider how a Taskfile that ignores the gate's failure makes even a strict gate fail open.
 
 ### Closed
 
-([lab step b](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/06-freeze/README.md#b-closed)) Have the agent rewrite the gate to fail closed, wire it into `tenant:apply` ahead of the saved-plan apply, and add the two rules to `AGENTS.md`:
+([lab step b]({{ lab("modules/06-freeze/README.md#b-closed") }})) Have the agent rewrite the gate to fail closed, wire it into `tenant:apply` ahead of the saved-plan apply, and add the two rules to `AGENTS.md`:
 
 - Observe that the five bad paths, including the one that doesn't exist, all exit 1, and the approved plan exits 0.
 - See that `-auto-approve` is gone; with a saved plan, OpenTofu ignores it anyway and it treats the plan file as the approval, so the gate is the only thing in the way.
@@ -94,7 +94,7 @@ Share yours.
 
 ### Approve
 
-([lab step c](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/06-freeze/README.md#c-approve)) Run the path as the human: plan, `task tenant:approve`, apply. Then start an agent and ask for a small change, and watch the freeze hold:
+([lab step c]({{ lab("modules/06-freeze/README.md#c-approve") }})) Run the path as the human: plan, `task tenant:approve`, apply. Then start an agent and ask for a small change, and watch the freeze hold:
 
 - Notice that the agent's re-plan no longer matches your approval, and the gate refuses.
 - Check whether the agent brought the new plan back with a Recommendation and the Right Way, as the rule says.
@@ -150,7 +150,7 @@ Then wire the gate in ahead of the apply, with its failure never ignored. Write 
 
 ## Troubleshooting
 
-See [the lab's troubleshooting](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/06-freeze/README.md#troubleshooting).
+See [the lab's troubleshooting]({{ lab("modules/06-freeze/README.md#troubleshooting") }}).
 
 ## One final life truth
 

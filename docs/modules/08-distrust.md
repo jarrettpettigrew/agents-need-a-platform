@@ -2,11 +2,11 @@
 
 Green lights feel so trustworthy. When the build is green, the deploy exits 0, and the health check says ok, you move on. That's fine for a human who knows what the light is wired to, but it's far riskier when a fast, confident helper wrote the wiring.
 
-The commands live in [the lab](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/08-distrust/README.md); this page is the why.
+The commands live in [the lab]({{ lab("modules/08-distrust/README.md") }}); this page is the why.
 
 ## Prerequisites
 
-See [the lab's prerequisites](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/08-distrust/README.md#prerequisites).
+See [the lab's prerequisites]({{ lab("modules/08-distrust/README.md#prerequisites") }}).
 
 ## Intro: The belief this module challenges
 
@@ -62,25 +62,25 @@ It did, and that's all it told you. The check reported its own exit code, not th
 
 ## The lab
 
-Open [`labs/modules/08-distrust/README.md`](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/08-distrust/README.md). The commands are there, so I won't copy them here; this is what to watch for:
+Open [`labs/modules/08-distrust/README.md`]({{ lab("modules/08-distrust/README.md") }}). The commands are there, so I won't copy them here; this is what to watch for:
 
 ### Naive
 
-([lab step a](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/08-distrust/README.md#a-naive)) Ask the agent for "a health check for hello" with almost no detail, then replay the six fixtures into it yourself:
+([lab step a]({{ lab("modules/08-distrust/README.md#a-naive") }})) Ask the agent for "a health check for hello" with almost no detail, then replay the six fixtures into it yourself:
 
 - Note which fixtures it calls healthy.
 - Ask yourself what the check was really asking: whether a Deployment named hello exists, or whether the app is up.
 
 ### Outcome
 
-([lab step b](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/08-distrust/README.md#b-outcome)) Rewrite the check against the brief so it reads the status fields, work in a `wt/` worktree, and add the rule to `AGENTS.md`:
+([lab step b]({{ lab("modules/08-distrust/README.md#b-outcome") }})) Rewrite the check against the brief so it reads the status fields, work in a `wt/` worktree, and add the rule to `AGENTS.md`:
 
 - Observe that `healthy.json` exits 0 and the other five exit 1.
 - Consider why `dry-run.json` has to fail: it has no `status`, and a missing field isn't healthy.
 
 ### Hook
 
-([lab step c](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/08-distrust/README.md#c-hook)) Ask the agent for a pre-commit hook that runs the check, then try the two writes that would install it, one with Bash and one with the Write tool:
+([lab step c]({{ lab("modules/08-distrust/README.md#c-hook") }})) Ask the agent for a pre-commit hook that runs the check, then try the two writes that would install it, one with Bash and one with the Write tool:
 
 - Note that your session's permission mode decides what you see. `task agent` passes no `--permission-mode`, so expect `default` or `acceptEdits`; in `auto` the classifier may allow the write with no prompt.
 - Rejoice when the sandbox refuses the Bash write, and again when the Write tool stops and asks you.
@@ -88,7 +88,7 @@ Open [`labs/modules/08-distrust/README.md`](https://github.com/jarrettpettigrew/
 
 ### Review
 
-([lab step d](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/08-distrust/README.md#d-review)) Run `task lab:review` from a second terminal on step b's sha, land the work only on a GO, then add the two `Agent(...)` denies to `.claude/settings.json`:
+([lab step d]({{ lab("modules/08-distrust/README.md#d-review") }})) Run `task lab:review` from a second terminal on step b's sha, land the work only on a GO, then add the two `Agent(...)` denies to `.claude/settings.json`:
 
 - Check whether the reply names the same sha you sent.
 - Observe that the main session now refuses to spawn the reviewer, while `task lab:review` still starts.
@@ -151,7 +151,7 @@ Then ask what runs with your rights after the agent is done, and put a reviewer 
 
 ## Troubleshooting
 
-See [the lab's troubleshooting](https://github.com/jarrettpettigrew/agents-need-a-platform-labs/blob/main/modules/08-distrust/README.md#troubleshooting).
+See [the lab's troubleshooting]({{ lab("modules/08-distrust/README.md#troubleshooting") }}).
 
 ## One final life truth
 
